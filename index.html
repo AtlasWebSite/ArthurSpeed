@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arthur Speed</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #141414;
+      --panel-2: #181818;
+      --panel-3: #1d1d1d;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(255, 255, 255, 0.1);
+      --text: #f4f4f4;
+      --muted: #9a9a9a;
+      --muted-2: #7b7b7b;
+      --white-soft: #dfdfdf;
+      --success: #2cd46b;
+      --warning: #ff9f1a;
+      --danger: #ff5a3d;
+      --accent: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --mono: Consolas, "Fira Code", "Courier New", monospace;
+      --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --sidebar-width: 240px;
+      --content-width: 1280px;
+      --transition: 0.18s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #040404 0%, #070707 100%);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+    }
+
+    .sidebar {
+      background: #060606;
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 26px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-title {
+      color: var(--muted-2);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 48px;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover,
+    .nav-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text);
+      outline: none;
+    }
+
+    .nav-btn.active {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.04);
+      color: var(--accent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    .main {
+      padding: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: min(var(--content-width), 100%);
+    }
+
+    .hero {
+      padding: 0 0 22px;
+      margin-bottom: 4px;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 18px;
+    }
+
+    .hero-logo {
+      width: 168px;
+      height: 168px;
+      border-radius: 34px;
+      object-fit: cover;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+      background: #101010;
+      flex-shrink: 0;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2.6rem, 5vw, 4.25rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 900px;
+      font-size: 1rem;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #141414 0%, #121212 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--white-soft);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    .snippet-box,
+    .typing-box,
+    .hidden-input-wrap,
+    .info-box,
+    .result-box,
+    .stats .stat,
+    .model-item,
+    .config-item,
+    .history-item {
+      background: linear-gradient(180deg, #171717 0%, #141414 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.015);
+    }
+
+    .snippet-box,
+    .typing-box,
+    .hidden-input-wrap,
+    .info-box,
+    .result-box {
+      transition: var(--transition);
+    }
+
+    .snippet-box {
+      padding: 18px;
+    }
+
+    .snippet-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .snippet-title strong {
+      font-size: 1rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .snippet-title span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--mono);
+      line-height: 1.7;
+      font-size: 0.94rem;
+      color: #d9d9d9;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      padding: 15px 16px;
+      min-height: 94px;
+    }
+
+    .stat small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .typing-box {
+      padding: 18px;
+      min-height: 270px;
+      max-height: 420px;
+      overflow: hidden;
+      line-height: 1.9;
+      font-family: var(--mono);
+      font-size: 1rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      cursor: text;
+      user-select: none;
+      color: #cfcfcf;
+    }
+
+    .typing-box:hover {
+      border-color: var(--border-strong);
+    }
+
+    .typing-box:focus-visible {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), var(--shadow);
+    }
+
+    .char {
+      border-radius: 4px;
+      transition: 0.08s ease;
+    }
+
+    .char.correct {
+      color: var(--success);
+    }
+
+    .char.current {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      outline: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .char.space-current {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .char.flash-error {
+      background: rgba(255, 90, 61, 0.18);
+      color: var(--danger);
+    }
+
+    .char.line-focus {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0));
+      border-radius: 4px;
+    }
+
+    .typing-window {
+      display: block;
+      min-height: 230px;
+    }
+
+    .typing-fade-top,
+    .typing-fade-bottom {
+      height: 18px;
+      pointer-events: none;
+    }
+
+    .typing-fade-top {
+      background: linear-gradient(180deg, rgba(20, 20, 20, 0.95) 0%, rgba(20, 20, 20, 0) 100%);
+      margin: -18px -18px 10px;
+    }
+
+    .typing-fade-bottom {
+      background: linear-gradient(0deg, rgba(20, 20, 20, 0.95) 0%, rgba(20, 20, 20, 0) 100%);
+      margin: 10px -18px -18px;
+    }
+
+    .typing-ghost {
+      color: rgba(255, 255, 255, 0.14);
+    }
+
+
+    .hidden-input-wrap {
+      margin-top: 14px;
+      padding: 10px 2px 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    #hiddenInput {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 48px;
+      transition: var(--transition);
+      font-family: inherit;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.015);
+      background: #141414;
+      color: var(--muted);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      outline: none;
+      transform: translateY(-1px);
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: #1a1a1a;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #222222 0%, #191919 100%);
+      color: var(--text);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: linear-gradient(180deg, #2a2a2a 0%, #202020 100%);
+    }
+
+    .info-box,
+    .result-box {
+      padding: 15px 16px;
+      margin-top: 14px;
+    }
+
+    .info-box p,
+    .result-box p {
+      margin: 6px 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+
+    .info-box strong,
+    .result-box strong {
+      color: var(--text);
+    }
+
+    .focus-hint {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .model-list,
+    .config-list,
+    .history-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .model-item,
+    .config-item,
+    .history-item {
+      padding: 16px;
+    }
+
+    .model-item p,
+    .config-item p,
+    .history-item p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .highlight-positive {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .highlight-warning {
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    .highlight-danger {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .empty-note {
+      color: var(--muted);
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2b2b2b;
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #383838;
+    }
+
+    @media (max-width: 1180px) {
+      .grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 18px 14px;
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .main {
+        padding: 18px 14px 22px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-brand {
+        align-items: flex-start;
+      }
+
+      .hero-logo {
+        width: 116px;
+        height: 116px;
+        border-radius: 26px;
+      }
+
+      .typing-box {
+        min-height: 220px;
+        max-height: 360px;
+        font-size: 0.95rem;
+      }
+
+      .card-body {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .main {
+        padding: 14px 10px 18px;
+      }
+
+      .sidebar {
+        padding: 14px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <p class="sidebar-title">Navegação</p>
+      <div class="nav">
+        <button class="nav-btn active" type="button" data-page="painel">Painel</button>
+        <button class="nav-btn" type="button" data-page="modelos">Modelos</button>
+        <button class="nav-btn" type="button" data-page="treino">Treino</button>
+        <button class="nav-btn" type="button" data-page="resultados">Resultados</button>
+        <button class="nav-btn" type="button" data-page="config">Config</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="container">
+        <section class="hero">
+          <div class="hero-brand">
+            <img class="hero-logo" src="assets/app-logo.png" alt="Logo do Arthur Speed" />
+            <div class="hero-copy">
+              <h1>Arthur Speed</h1>
+              <p>
+            Treine digitação com códigos comuns de C# para Unity. O teste funciona no estilo de corrida de digitação:
+            você digita e o cursor avança dentro do próprio texto. Se errar, a letra errada não entra e você continua
+            até acertar a próxima correta.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="page active" id="page-painel">
+          <div class="grid">
+            <article class="card">
+              <div class="card-body">
+                <h2>Modelo atual</h2>
+                <p class="sub">Clique em começar e o sistema escolhe 1 dos 5 códigos aleatoriamente.</p>
+
+                <div class="snippet-box">
+                  <div class="snippet-title">
+                    <strong id="snippetTitle">Nenhum modelo iniciado</strong>
+                    <span id="snippetMeta">0 caracteres</span>
+                  </div>
+                  <pre id="snippetPreview"></pre>
+                </div>
+
+                <div class="actions">
+                  <button class="btn btn-primary" id="startRandomBtn" type="button">Começar</button>
+                </div>
+
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <h2>Resumo rápido</h2>
+                <p class="sub">Visão geral do seu treino atual.</p>
+
+                <div class="stats">
+                  <div class="stat">
+                    <small>Tempo</small>
+                    <strong id="timeValuePanel">0s</strong>
+                  </div>
+                  <div class="stat">
+                    <small>WPM</small>
+                    <strong id="wpmValuePanel">0</strong>
+                  </div>
+                  <div class="stat">
+                    <small>Precisão</small>
+                    <strong id="accuracyValuePanel">100%</strong>
+                  </div>
+                  <div class="stat">
+                    <small>Progresso</small>
+                    <strong id="progressValuePanel">0%</strong>
+                  </div>
+                </div>
+
+                <div class="info-box">
+                  <p><strong>Status atual:</strong> <span id="statusTextPanel">Aguardando início.</span></p>
+                  <p><strong>Último resultado:</strong> <span id="resultTextPanel">Nenhum teste concluído ainda.</span></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-modelos">
+          <div class="card">
+            <div class="card-body">
+              <h2>Modelos disponíveis</h2>
+              <p class="sub">Os 5 códigos usados no treino.</p>
+              <div class="model-list" id="modelList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-treino">
+          <div class="grid">
+            <article class="card">
+              <div class="card-body">
+                <h2>Speed test</h2>
+                <p class="sub">Clique na área do texto e comece a digitar.</p>
+
+                <div class="stats">
+                  <div class="stat">
+                    <small>Tempo</small>
+                    <strong id="timeValue">0s</strong>
+                  </div>
+                  <div class="stat">
+                    <small>WPM</small>
+                    <strong id="wpmValue">0</strong>
+                  </div>
+                  <div class="stat">
+                    <small>Precisão</small>
+                    <strong id="accuracyValue">100%</strong>
+                  </div>
+                  <div class="stat">
+                    <small>Progresso</small>
+                    <strong id="progressValue">0%</strong>
+                  </div>
+                </div>
+
+                <div class="typing-box" id="typingBox" tabindex="0" aria-label="Área de digitação">
+                  <div class="typing-window" id="typingWindow"></div>
+                </div>
+
+                <div class="hidden-input-wrap">
+                  <span class="focus-hint">Clique no bloco acima para focar e digitar.</span>
+                  <input id="hiddenInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+                </div>
+
+                <div class="actions">
+                  <button class="btn btn-primary" id="restartBtn" type="button">Reiniciar</button>
+                  <button class="btn" id="nextBtn" type="button">Novo aleatório</button>
+                </div>
+
+                <div class="result-box">
+                  <p><strong>Status:</strong> <span id="statusText">Aguardando início.</span></p>
+                  <p><strong>Resultado:</strong> <span id="resultText">Nenhum teste concluído ainda.</span></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <h2>Modelo em uso</h2>
+                <p class="sub">Visualização do código sorteado atualmente.</p>
+
+                <div class="snippet-box">
+                  <div class="snippet-title">
+                    <strong id="trainingSnippetTitle">Nenhum modelo iniciado</strong>
+                    <span id="trainingSnippetMeta">0 caracteres</span>
+                  </div>
+                  <pre id="trainingSnippetPreview"></pre>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-resultados">
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-body">
+                <h2>Último resultado</h2>
+                <p class="sub">Resumo da sessão mais recente.</p>
+                <div class="info-box">
+                  <p><strong>Modelo:</strong> <span id="lastModelName">Nenhum</span></p>
+                  <p><strong>Tempo:</strong> <span id="lastTime">0s</span></p>
+                  <p><strong>WPM:</strong> <span id="lastWpm">0</span></p>
+                  <p><strong>Precisão:</strong> <span id="lastAccuracy">100%</span></p>
+                  <p><strong>Status:</strong> <span id="lastStatus">Aguardando conclusão.</span></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <h2>Histórico</h2>
+                <p class="sub">As últimas tentativas concluídas.</p>
+                <div class="history-list" id="historyList">
+                  <div class="history-item">
+                    <h3>Nenhuma tentativa concluída ainda</h3>
+                    <p class="empty-note">Finalize um teste para preencher essa área.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-config">
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-body">
+                <h2>Regras do treino</h2>
+                <div class="config-list">
+                  <div class="config-item">
+                    <h3>Digitação guiada</h3>
+                    <p>A letra errada não entra no texto e o cursor só avança com a tecla correta.</p>
+                  </div>
+                  <div class="config-item">
+                    <h3>Espaços longos</h3>
+                    <p>Blocos grandes de espaços são pulados automaticamente. Quebra de linha continua manual.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <h2>Objetivo</h2>
+                <div class="config-list">
+                  <div class="config-item">
+                    <h3>Foco em Unity</h3>
+                    <p>Os trechos simulam código comum de C# usado no dia a dia de quem desenvolve na Unity.</p>
+                  </div>
+                  <div class="config-item">
+                    <h3>Treino de precisão</h3>
+                    <p>O sistema mede velocidade, progresso e precisão com base no que foi realmente acertado.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <h2>Versão do app</h2>
+                <div class="config-list">
+                  <div class="config-item">
+                    <h3 id="appVersionLabel">Versão 1.0.1</h3>
+                    <p id="appVersionDescription">Atualizada nesta build portátil.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const snippets = [
+      {
+        title: "Movimento com Rigidbody",
+        description: "Leitura de input e movimentação com Rigidbody.",
+        code: `using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    [SerializeField] private float speed = 6f;
+    private Rigidbody rb;
+    private Vector3 inputDirection;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    private void Update()
+    {
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
+        inputDirection = new Vector3(horizontal, 0f, vertical).normalized;
+    }
+
+    private void FixedUpdate()
+    {
+        rb.MovePosition(rb.position + inputDirection * speed * Time.fixedDeltaTime);
+    }
+}`
+      },
+      {
+        title: "Pulo com CharacterController",
+        description: "Lógica comum de gravidade, grounded e pulo.",
+        code: `using UnityEngine;
+
+public class PlayerJump : MonoBehaviour
+{
+    [SerializeField] private CharacterController controller;
+    [SerializeField] private float jumpHeight = 2f;
+    [SerializeField] private float gravity = -9.81f;
+
+    private Vector3 velocity;
+
+    private void Update()
+    {
+        bool isGrounded = controller.isGrounded;
+
+        if (isGrounded && velocity.y < 0f)
+        {
+            velocity.y = -2f;
+        }
+
+        if (Input.GetButtonDown("Jump") && isGrounded)
+        {
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        }
+
+        velocity.y += gravity * Time.deltaTime;
+        controller.Move(velocity * Time.deltaTime);
+    }
+}`
+      },
+      {
+        title: "Tiro com Instantiate",
+        description: "Instancia projétil e aplica velocidade.",
+        code: `using UnityEngine;
+
+public class WeaponShoot : MonoBehaviour
+{
+    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private Transform firePoint;
+    [SerializeField] private float bulletSpeed = 20f;
+
+    private void Update()
+    {
+        if (!Input.GetButtonDown("Fire1"))
+        {
+            return;
+        }
+
+        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
+
+        if (bulletRb == null)
+        {
+            return;
+        }
+
+        bulletRb.linearVelocity = firePoint.forward * bulletSpeed;
+    }
+}`
+      },
+      {
+        title: "Pontuação com colisão",
+        description: "Coleta item, soma score e atualiza UI.",
+        code: `using UnityEngine;
+using TMPro;
+
+public class CoinCollector : MonoBehaviour
+{
+    [SerializeField] private TMP_Text scoreText;
+    private int score;
+
+    private void Start()
+    {
+        UpdateScoreUI();
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("Coin"))
+        {
+            return;
+        }
+
+        score++;
+        Destroy(other.gameObject);
+        UpdateScoreUI();
+    }
+
+    private void UpdateScoreUI()
+    {
+        scoreText.text = "Score: " + score;
+    }
+}`
+      },
+      {
+        title: "Pause menu",
+        description: "Abre pause, trava cursor e controla timeScale.",
+        code: `using UnityEngine;
+
+public class PauseMenu : MonoBehaviour
+{
+    [SerializeField] private GameObject pausePanel;
+    private bool isPaused;
+
+    private void Update()
+    {
+        if (!Input.GetKeyDown(KeyCode.Escape))
+        {
+            return;
+        }
+
+        TogglePause();
+    }
+
+    private void TogglePause()
+    {
+        isPaused = !isPaused;
+        pausePanel.SetActive(isPaused);
+        Time.timeScale = isPaused ? 0f : 1f;
+        Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = isPaused;
+    }
+}`
+      }
+    ];
+
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const pages = document.querySelectorAll(".page");
+
+    const snippetTitle = document.getElementById("snippetTitle");
+    const snippetMeta = document.getElementById("snippetMeta");
+    const snippetPreview = document.getElementById("snippetPreview");
+
+    const trainingSnippetTitle = document.getElementById("trainingSnippetTitle");
+    const trainingSnippetMeta = document.getElementById("trainingSnippetMeta");
+    const trainingSnippetPreview = document.getElementById("trainingSnippetPreview");
+
+    const typingBox = document.getElementById("typingBox");
+    const typingWindow = document.getElementById("typingWindow");
+    const hiddenInput = document.getElementById("hiddenInput");
+
+    const timeValue = document.getElementById("timeValue");
+    const wpmValue = document.getElementById("wpmValue");
+    const accuracyValue = document.getElementById("accuracyValue");
+    const progressValue = document.getElementById("progressValue");
+
+    const timeValuePanel = document.getElementById("timeValuePanel");
+    const wpmValuePanel = document.getElementById("wpmValuePanel");
+    const accuracyValuePanel = document.getElementById("accuracyValuePanel");
+    const progressValuePanel = document.getElementById("progressValuePanel");
+
+    const statusText = document.getElementById("statusText");
+    const resultText = document.getElementById("resultText");
+    const statusTextPanel = document.getElementById("statusTextPanel");
+    const resultTextPanel = document.getElementById("resultTextPanel");
+
+    const restartBtn = document.getElementById("restartBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const startRandomBtn = document.getElementById("startRandomBtn");
+
+    const modelList = document.getElementById("modelList");
+    const historyList = document.getElementById("historyList");
+
+    const lastModelName = document.getElementById("lastModelName");
+    const lastTime = document.getElementById("lastTime");
+    const lastWpm = document.getElementById("lastWpm");
+    const lastAccuracy = document.getElementById("lastAccuracy");
+    const lastStatus = document.getElementById("lastStatus");
+    const appVersionLabel = document.getElementById("appVersionLabel");
+    const appVersionDescription = document.getElementById("appVersionDescription");
+
+    let currentIndex = -1;
+    let targetText = "";
+    let typedText = "";
+    let timer = null;
+    let startTime = null;
+    let finished = false;
+    let totalKeyPresses = 0;
+    let errorFlashIndex = -1;
+    let resultHistory = [];
+    const APP_VERSION = "1.0.7";
+
+    function openPage(pageName) {
+      pages.forEach((page) => {
+        page.classList.remove("active");
+      });
+
+      navButtons.forEach((button) => {
+        button.classList.remove("active");
+      });
+
+      const targetPage = document.getElementById(`page-${pageName}`);
+      const targetButton = document.querySelector(`.nav-btn[data-page="${pageName}"]`);
+
+      if (!targetPage) {
+        return;
+      }
+
+      targetPage.classList.add("active");
+
+      if (!targetButton) {
+        return;
+      }
+
+      targetButton.classList.add("active");
+    }
+
+    function bindNavigation() {
+      navButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const pageName = button.dataset.page;
+
+          if (!pageName) {
+            return;
+          }
+
+          openPage(pageName);
+        });
+      });
+    }
+
+    function renderModelList() {
+      modelList.innerHTML = "";
+
+      snippets.forEach((snippet, index) => {
+        const item = document.createElement("div");
+        item.className = "model-item";
+        item.innerHTML = `
+          <h3>Modelo ${index + 1}: ${snippet.title}</h3>
+          <p>${snippet.description}</p>
+          <p>${snippet.code.length} caracteres</p>
+        `;
+        modelList.appendChild(item);
+      });
+    }
+
+    function updateHistoryUI() {
+      historyList.innerHTML = "";
+
+      if (resultHistory.length === 0) {
+        historyList.innerHTML = `
+          <div class="history-item">
+            <h3>Nenhuma tentativa concluída ainda</h3>
+            <p class="empty-note">Finalize um teste para preencher essa área.</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultHistory.forEach((entry, index) => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+        item.innerHTML = `
+          <h3>#${resultHistory.length - index} • ${entry.model}</h3>
+          <p>Tempo: ${entry.time} | WPM: ${entry.wpm} | Precisão: ${entry.accuracy}</p>
+        `;
+        historyList.appendChild(item);
+      });
+    }
+
+    function updateLastResultUI(model, time, wpm, accuracy, status) {
+      lastModelName.textContent = model;
+      lastTime.textContent = time;
+      lastWpm.textContent = wpm;
+      lastAccuracy.textContent = accuracy;
+      lastStatus.textContent = status;
+    }
+
+    function focusTyping() {
+      hiddenInput.focus();
+    }
+
+    function clearTimer() {
+      clearInterval(timer);
+      timer = null;
+      startTime = null;
+      timeValue.textContent = "0s";
+      timeValuePanel.textContent = "0s";
+    }
+
+    function startTimer() {
+      if (timer) {
+        return;
+      }
+
+      startTime = Date.now();
+
+      timer = setInterval(() => {
+        const seconds = getElapsedSeconds();
+        const secondsText = `${seconds}s`;
+        timeValue.textContent = secondsText;
+        timeValuePanel.textContent = secondsText;
+        updateStats();
+      }, 120);
+    }
+
+    function getElapsedSeconds() {
+      if (!startTime) {
+        return 0;
+      }
+
+      return Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+    }
+
+    function calculateAccuracy() {
+      if (totalKeyPresses === 0) {
+        return 100;
+      }
+
+      return Math.max(0, Math.round((typedText.length / totalKeyPresses) * 100));
+    }
+
+    function calculateProgress() {
+      if (!targetText.length) {
+        return 0;
+      }
+
+      return Math.round((typedText.length / targetText.length) * 100);
+    }
+
+    function calculateWpm() {
+      const seconds = getElapsedSeconds();
+
+      if (seconds === 0) {
+        return 0;
+      }
+
+      const minutes = seconds / 60;
+      const words = typedText.length / 5;
+      return Math.max(0, Math.round(words / minutes));
+    }
+
+    function updateStats() {
+      const wpmText = `${calculateWpm()}`;
+      const accuracyText = `${calculateAccuracy()}%`;
+      const progressText = `${calculateProgress()}%`;
+
+      wpmValue.textContent = wpmText;
+      accuracyValue.textContent = accuracyText;
+      progressValue.textContent = progressText;
+
+      wpmValuePanel.textContent = wpmText;
+      accuracyValuePanel.textContent = accuracyText;
+      progressValuePanel.textContent = progressText;
+    }
+
+    function setStatus(status, result) {
+      statusText.textContent = status;
+      resultText.textContent = result;
+      statusTextPanel.textContent = status;
+      resultTextPanel.textContent = result;
+    }
+
+    function escapeHtmlChar(char) {
+      if (char === "&") {
+        return "&amp;";
+      }
+
+      if (char === "<") {
+        return "&lt;";
+      }
+
+      if (char === ">") {
+        return "&gt;";
+      }
+
+      if (char === '"') {
+        return "&quot;";
+      }
+
+      return char;
+    }
+
+    function getVisibleRange() {
+      if (!targetText.length) {
+        return { start: 0, end: 0 };
+      }
+
+      let start = typedText.length;
+      let end = typedText.length;
+      let linesBefore = 3;
+      let linesAfter = 8;
+
+      while (start > 0 && linesBefore > 0) {
+        start--;
+
+        if (targetText[start] === "\n") {
+          linesBefore--;
+        }
+      }
+
+      while (end < targetText.length && linesAfter > 0) {
+        if (targetText[end] === "\n") {
+          linesAfter--;
+        }
+
+        end++;
+      }
+
+      return {
+        start,
+        end: Math.min(targetText.length, Math.max(end, typedText.length + 180))
+      };
+    }
+
+    function renderTypingText() {
+      const visibleRange = getVisibleRange();
+      const currentLineStart = targetText.lastIndexOf("\n", Math.max(typedText.length - 1, 0)) + 1;
+      const nextLineBreak = targetText.indexOf("\n", currentLineStart);
+      const currentLineEnd = nextLineBreak === -1 ? targetText.length : nextLineBreak;
+      let html = '<div class="typing-fade-top"></div>';
+
+      if (visibleRange.start > 0) {
+        html += '<div class="typing-ghost">...</div>';
+      }
+
+      for (let i = visibleRange.start; i < visibleRange.end; i++) {
+        const char = targetText[i];
+        const safeChar = char === " " ? "&nbsp;" : escapeHtmlChar(char);
+        let className = "char";
+
+        if (i < typedText.length) {
+          className += " correct";
+        }
+
+        if (i === typedText.length) {
+          className += " current";
+        }
+
+        if (i === typedText.length && char === " ") {
+          className += " space-current";
+        }
+
+        if (i === errorFlashIndex) {
+          className += " flash-error";
+        }
+
+        if (i >= currentLineStart && i < currentLineEnd) {
+          className += " line-focus";
+        }
+
+        html += `<span class="${className}" data-index="${i}">${safeChar}</span>`;
+      }
+
+      if (visibleRange.end < targetText.length) {
+        html += '<div class="typing-ghost">...</div>';
+      }
+
+      html += '<div class="typing-fade-bottom"></div>';
+      typingWindow.innerHTML = html;
+    }
+
+    function resetScrollPositions() {
+      typingBox.scrollTop = 0;
+    }
+
+    function flashError() {
+      errorFlashIndex = typedText.length;
+      renderTypingText();
+
+      setTimeout(() => {
+        errorFlashIndex = -1;
+        renderTypingText();
+      }, 120);
+    }
+
+    function normalizeKey(event) {
+      if (event.key === "Enter") {
+        return "\n";
+      }
+
+      if (event.key === "Tab") {
+        return "    ";
+      }
+
+      if (event.key.length === 1) {
+        return event.key;
+      }
+
+      return null;
+    }
+
+    function countConsecutiveSpacesFrom(index) {
+      let count = 0;
+
+      while (index + count < targetText.length && targetText[index + count] === " ") {
+        count++;
+      }
+
+      return count;
+    }
+
+    function autoAdvanceLargeSpaces() {
+      const spacesAhead = countConsecutiveSpacesFrom(typedText.length);
+
+      if (spacesAhead < 2) {
+        return;
+      }
+
+      typedText += " ".repeat(spacesAhead);
+    }
+
+    function saveCompletedResult(seconds, wpm, accuracy) {
+      if (currentIndex < 0) {
+        return;
+      }
+
+      const entry = {
+        model: snippets[currentIndex].title,
+        time: `${seconds}s`,
+        wpm: `${wpm}`,
+        accuracy: `${accuracy}%`
+      };
+
+      resultHistory.unshift(entry);
+
+      if (resultHistory.length > 8) {
+        resultHistory = resultHistory.slice(0, 8);
+      }
+
+      updateLastResultUI(entry.model, entry.time, entry.wpm, entry.accuracy, "Concluído");
+      updateHistoryUI();
+    }
+
+    function finishTest() {
+      if (finished) {
+        return;
+      }
+
+      finished = true;
+      clearInterval(timer);
+
+      const seconds = getElapsedSeconds();
+      const wpm = calculateWpm();
+      const accuracy = calculateAccuracy();
+      const resultMessage = `Tempo: ${seconds}s | WPM: ${wpm} | Precisão: ${accuracy}%`;
+
+      setStatus("Teste concluído.", resultMessage);
+      saveCompletedResult(seconds, wpm, accuracy);
+      renderTypingText();
+    }
+
+    function handleCorrectInput(value) {
+      totalKeyPresses++;
+      typedText += value;
+
+      if (!startTime) {
+        startTimer();
+      }
+
+      autoAdvanceLargeSpaces();
+      updateStats();
+      renderTypingText();
+      setStatus("Digitando...", "Continue até completar todo o código.");
+
+      if (typedText.length < targetText.length) {
+        return;
+      }
+
+      finishTest();
+    }
+
+    function handleWrongInput() {
+      totalKeyPresses++;
+      updateStats();
+      flashError();
+      setStatus("Tecla incorreta.", "A letra errada não entra. Continue digitando a próxima correta.");
+    }
+
+    function handleKeydown(event) {
+      focusTyping();
+
+      if (!targetText.length) {
+        event.preventDefault();
+        return;
+      }
+
+      if (finished) {
+        event.preventDefault();
+        return;
+      }
+
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+
+      if (event.key === "Backspace") {
+        event.preventDefault();
+        return;
+      }
+
+      if (event.key === "Delete") {
+        event.preventDefault();
+        return;
+      }
+
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === "ArrowUp" || event.key === "ArrowDown") {
+        event.preventDefault();
+        return;
+      }
+
+      const normalized = normalizeKey(event);
+
+      if (normalized === null) {
+        return;
+      }
+
+      event.preventDefault();
+
+      const expected = targetText.slice(typedText.length, typedText.length + normalized.length);
+
+      if (normalized !== expected) {
+        handleWrongInput();
+        return;
+      }
+
+      handleCorrectInput(normalized);
+    }
+
+    function getRandomSnippetIndex() {
+      if (snippets.length === 1) {
+        return 0;
+      }
+
+      const randomIndex = Math.floor(Math.random() * snippets.length);
+
+      if (randomIndex !== currentIndex) {
+        return randomIndex;
+      }
+
+      return (randomIndex + 1) % snippets.length;
+    }
+
+    function loadSnippet(index) {
+      currentIndex = index;
+      targetText = snippets[index].code;
+      typedText = "";
+      finished = false;
+      totalKeyPresses = 0;
+      errorFlashIndex = -1;
+      clearTimer();
+
+      snippetTitle.textContent = snippets[index].title;
+      snippetMeta.textContent = `${targetText.length} caracteres`;
+      snippetPreview.textContent = targetText;
+
+      trainingSnippetTitle.textContent = snippets[index].title;
+      trainingSnippetMeta.textContent = `${targetText.length} caracteres`;
+      trainingSnippetPreview.textContent = targetText;
+
+      autoAdvanceLargeSpaces();
+      updateStats();
+      resetScrollPositions();
+      renderTypingText();
+      setStatus("Aguardando início.", "Nenhum teste concluído ainda.");
+      updateLastResultUI(snippets[index].title, "0s", "0", "100%", "Pronto para começar");
+      focusTyping();
+    }
+
+    function loadRandomSnippet() {
+      const randomIndex = getRandomSnippetIndex();
+      loadSnippet(randomIndex);
+      openPage("treino");
+    }
+
+    function restartTest() {
+      if (!targetText.length) {
+        loadRandomSnippet();
+        return;
+      }
+
+      typedText = "";
+      finished = false;
+      totalKeyPresses = 0;
+      errorFlashIndex = -1;
+      clearTimer();
+      autoAdvanceLargeSpaces();
+      updateStats();
+      resetScrollPositions();
+      renderTypingText();
+      setStatus("Teste reiniciado.", "Nenhum teste concluído ainda.");
+      focusTyping();
+    }
+
+    function bindActions() {
+      typingBox.addEventListener("click", focusTyping);
+      document.addEventListener("keydown", handleKeydown);
+      restartBtn.addEventListener("click", restartTest);
+      nextBtn.addEventListener("click", loadRandomSnippet);
+      startRandomBtn.addEventListener("click", loadRandomSnippet);
+    }
+
+    function initializeApp() {
+      bindNavigation();
+      bindActions();
+      renderModelList();
+      updateHistoryUI();
+      updateStats();
+      renderTypingText();
+      appVersionLabel.textContent = `Versão ${APP_VERSION}`;
+      appVersionDescription.textContent = `Build portátil atual: ${APP_VERSION}.`;
+      updateLastResultUI("Nenhum", "0s", "0", "100%", "Aguardando conclusão.");
+    }
+
+    initializeApp();
+  </script>
+</body>
+</html>
